@@ -11,6 +11,7 @@ function doGet(e) {
 }
 
 function doPost(e) {
+  if (isSnappyRequest_(e)) return snappyDoPost_(e);   // замовлення Snappy і вебхуки mono
   try {
     const data = parsePayload_(e);
 

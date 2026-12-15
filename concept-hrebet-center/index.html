@@ -212,6 +212,10 @@ p{margin:0}
 .roles{display:grid;gap:12px}
 .role{background:var(--card);border-radius:22px;padding:14px;display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;box-shadow:var(--shadow);border:1px solid rgba(16,40,24,.05);min-width:0}
 .role img,.role .av{width:72px;height:72px;border-radius:18px;object-fit:cover;background:var(--lime-2)}
+.role .role-photo{display:block;width:72px;height:72px;border-radius:15px;overflow:hidden;margin:0}
+.role .role-photo img{display:block;border-radius:0;transform:scale(1.45)}
+.svc-media img.illustration{object-fit:cover;object-position:center}
+.svc:hover .svc-media img.illustration{transform:none}
 .role .av{display:grid;place-items:center;color:var(--ink)}
 .role b{display:block;font:650 16px/1.25 var(--disp)}
 .role span{display:block;color:var(--muted);font-size:13.5px;line-height:1.35;margin-top:2px}
@@ -586,7 +590,7 @@ footer{padding:8px 0 20px;color:var(--muted);font-size:14px}
         </div>
       </article>
       <article class="svc reveal" style="--d:2">
-        <div class="svc-media"><img src="assets/img/lfk-service.webp" alt="Вправа з еластичною стрічкою під наглядом фізичного терапевта" width="1100" height="500"></div>
+        <div class="svc-media"><img class="illustration" src="assets/img/lfk-3d.webp" alt="Вправа на рівновагу на фітболі" width="1680" height="480"></div>
         <div class="body">
           <span class="num">06</span>
           <h3>Фізична терапія і ЛФК</h3>
@@ -596,7 +600,7 @@ footer{padding:8px 0 20px;color:var(--muted);font-size:14px}
         </div>
       </article>
       <article class="svc reveal">
-        <div class="svc-media"><img src="assets/img/posture-service.webp" alt="Фахівчиня перевіряє поставу пацієнта" width="1100" height="499"></div>
+        <div class="svc-media"><img class="illustration" src="assets/img/posture-3d.webp" alt="3D-ілюстрація хребта та постави" width="1680" height="480"></div>
         <div class="body">
           <span class="num">07</span>
           <h3>Корекція постави і сколіозу</h3>
@@ -658,8 +662,8 @@ footer{padding:8px 0 20px;color:var(--muted);font-size:14px}
         <div class="principle"><b>Принцип лікаря</b><p>Хворобу легше попередити, ніж лікувати. Тіло — як будинок: таз — його фундамент, а хребет — стіни.</p></div>
       </article>
       <div class="roles">
-        <article class="role reveal"><img src="assets/img/massage.webp" alt="" width="72" height="72"><div><b>Масажисти</b><span>Класичний масаж і масаж при сколіозі</span></div></article>
-        <article class="role reveal" style="--d:1"><img src="assets/img/kinezo.webp" alt="" width="72" height="72"><div><b>Фізичні терапевти</b><span>Індивідуальна програма і ЛФК</span></div></article>
+        <article class="role reveal"><span class="role-photo"><img src="assets/img/massage.webp" alt="" width="72" height="72"></span><div><b>Масажисти</b><span>Класичний масаж і масаж при сколіозі</span></div></article>
+        <article class="role reveal" style="--d:1"><span class="role-photo"><img src="assets/img/kinezo.webp" alt="" width="72" height="72"></span><div><b>Фізичні терапевти</b><span>Індивідуальна програма і ЛФК</span></div></article>
         <article class="role reveal" style="--d:2"><span class="av" aria-hidden="true"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c2 3-2 5 0 8s-2 5 0 8"/><path d="M8 8h2.2M13.6 11.2H16M8 15.2h2.2"/></svg></span><div><b>Ірина Мовшук</b><span>Фахівець з гірудотерапії центру</span></div></article>
       </div>
     </div>

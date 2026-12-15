@@ -250,13 +250,12 @@ p{margin:0}
 .myth-photo{margin:0;border-radius:28px;overflow:hidden;background:#e7eee4;min-height:180px}
 .myth-photo img{width:100%;height:100%;object-fit:cover;max-height:320px}
 .myth-photo figcaption{padding:10px 14px 12px;font-size:13px;color:var(--muted)}
-.myths{background:var(--card);border-radius:28px;padding:6px 18px;box-shadow:var(--shadow);border:1px solid rgba(16,40,24,.05)}
-.myth{padding:16px 0;border-top:1px solid var(--line)}
-.myth:first-child{border-top:0}
+.myth-intro{margin:0 0 16px;color:var(--muted)}
+.myths{min-width:0}
 .myth .m{display:flex;gap:8px;align-items:baseline;font:600 16px/1.35 var(--disp)}
 .myth em{font-style:normal;flex:none;font:700 11px/1 var(--text);letter-spacing:.04em;color:var(--warn);background:var(--warn-bg);padding:5px 7px;border-radius:999px}
 .myth s{text-decoration-color:rgba(141,46,40,.45);text-decoration-thickness:1.5px;color:var(--muted)}
-.myth p{margin-top:8px;color:var(--ink-2)}
+
 
 .fold{background:var(--card);border-radius:28px;box-shadow:var(--shadow);border:1px solid rgba(16,40,24,.05)}
 .fold-h{margin:0}
@@ -387,8 +386,8 @@ footer{padding:8px 0 20px;color:var(--muted);font-size:14px}
   .team{grid-template-columns:.9fr 1.1fr}
   .roles{grid-column:1 / -1;grid-template-columns:1fr 1fr 1fr}
   .myth-layout{grid-template-columns:.8fr 1.2fr;align-items:stretch}
-  .myth-photo{height:100%}
-  .myth-photo img{height:100%;max-height:none}
+  .myth-photo{position:relative;min-height:260px}
+  .myth-photo img{position:absolute;inset:0;max-height:none;object-position:center 30%}
   .book-card{grid-template-columns:1.3fr .8fr;align-items:center;padding:42px 40px;border-radius:36px}
   .book-actions{align-items:flex-start}
   .contact{grid-template-columns:1.08fr .92fr;min-height:380px}
@@ -735,25 +734,35 @@ footer{padding:8px 0 20px;color:var(--muted);font-size:14px}
 
 <section class="sec" id="pyavky">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow">Гірудотерапія</p>
-      <h2>Міфи про п'явки</h2>
-      <p>Гірудотерапії часто бояться. Ось що відповідають фахівці центру.</p>
-    </div>
-    <div class="myth-layout">
-      <figure class="myth-photo reveal">
-        <picture>
-          <source srcset="assets/img/leeches.webp" type="image/webp">
-          <img src="assets/img/leeches.jpg" alt="Медичні п'явки, якими працюють у центрі" width="1000" height="563">
-        </picture>
-        <figcaption>Медичні п'явки з біофабрики. Кожну використовують один раз.</figcaption>
-      </figure>
-      <div class="myths reveal" style="--d:1">
-        <div class="myth"><div class="m"><em>Міф</em><s>П'явки заносять інфекцію</s></div><p>Медичних п'явок вирощують на біофабриках під контролем, тому вони безпечні.</p></div>
-        <div class="myth"><div class="m"><em>Міф</em><s>Одну п'явку ставлять різним людям</s></div><p>Ні. Це одноразовий інструмент: після процедури п'явку знищують у спеціальному розчині.</p></div>
-        <div class="myth"><div class="m"><em>Міф</em><s>Це дуже боляче</s></div><p>Зазвичай відчувається лише місцевий свербіж.</p></div>
-        <div class="myth"><div class="m"><em>Міф</em><s>П'явка вип'є багато крові</s></div><p>За процедуру — в середньому 5–15 мл. Для організму це небагато.</p></div>
-        <div class="myth"><div class="m"><em>Міф</em><s>П'явки нічого не лікують</s></div><p>Їх застосовують при варикозі, артриті, для розсмоктування тромбів, при псоріазі та деяких гінекологічних захворюваннях.</p></div>
+    <div class="fold reveal">
+      <h2 class="fold-h">
+        <button class="fold-toggle" type="button" aria-expanded="false" aria-controls="pyavky-panel">
+          <span class="fold-label"><span class="eyebrow">Гірудотерапія</span><span class="fold-title">Міфи про п'явки</span></span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+      </h2>
+      <div class="fold-panel" id="pyavky-panel">
+        <div class="fold-inner" inert>
+          <div class="fold-body">
+            <p class="myth-intro">Гірудотерапії часто бояться. Ось що відповідають фахівці центру.</p>
+        <div class="myth-layout">
+              <figure class="myth-photo">
+                <picture>
+                  <source srcset="assets/img/leeches.webp" type="image/webp">
+                  <img src="assets/img/leeches.jpg" alt="Медичні п'явки, якими працюють у центрі" width="1000" height="563">
+                </picture>
+                <figcaption>Медичні п'явки з біофабрики. Кожну використовують один раз.</figcaption>
+              </figure>
+              <div class="myths">
+                <div class="acc myth"><h3 class="acc-h"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="myth-1"><span class="m"><em>Міф</em><s>П'явки заносять інфекцію</s></span><span class="plus sm" aria-hidden="true"></span></button></h3><div class="acc-panel" id="myth-1"><div class="acc-inner" inert><p>Медичних п'явок вирощують на біофабриках під контролем, тому вони безпечні.</p></div></div></div>
+                <div class="acc myth"><h3 class="acc-h"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="myth-2"><span class="m"><em>Міф</em><s>Одну п'явку ставлять різним людям</s></span><span class="plus sm" aria-hidden="true"></span></button></h3><div class="acc-panel" id="myth-2"><div class="acc-inner" inert><p>Ні. Це одноразовий інструмент: після процедури п'явку знищують у спеціальному розчині.</p></div></div></div>
+                <div class="acc myth"><h3 class="acc-h"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="myth-3"><span class="m"><em>Міф</em><s>Це дуже боляче</s></span><span class="plus sm" aria-hidden="true"></span></button></h3><div class="acc-panel" id="myth-3"><div class="acc-inner" inert><p>Зазвичай відчувається лише місцевий свербіж.</p></div></div></div>
+                <div class="acc myth"><h3 class="acc-h"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="myth-4"><span class="m"><em>Міф</em><s>П'явка вип'є багато крові</s></span><span class="plus sm" aria-hidden="true"></span></button></h3><div class="acc-panel" id="myth-4"><div class="acc-inner" inert><p>За процедуру — в середньому 5–15 мл. Для організму це небагато.</p></div></div></div>
+                <div class="acc myth"><h3 class="acc-h"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="myth-5"><span class="m"><em>Міф</em><s>П'явки нічого не лікують</s></span><span class="plus sm" aria-hidden="true"></span></button></h3><div class="acc-panel" id="myth-5"><div class="acc-inner" inert><p>Їх застосовують при варикозі, артриті, для розсмоктування тромбів, при псоріазі та деяких гінекологічних захворюваннях.</p></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
